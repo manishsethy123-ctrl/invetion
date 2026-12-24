@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wedding Invitation</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reusable floral artwork (pure SVG, no image files) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="flower" viewBox="0 0 100 100">
+      <g style="fill:var(--p,#e3a1a1)" opacity=".92">
+        <ellipse cx="50" cy="24" rx="11" ry="22"/>
+        <ellipse cx="50" cy="24" rx="11" ry="22" transform="rotate(45 50 50)"/>
+        <ellipse cx="50" cy="24" rx="11" ry="22" transform="rotate(90 50 50)"/>
+        <ellipse cx="50" cy="24" rx="11" ry="22" transform="rotate(135 50 50)"/>
+        <ellipse cx="50" cy="24" rx="11" ry="22" transform="rotate(180 50 50)"/>
+        <ellipse cx="50" cy="24" rx="11" ry="22" transform="rotate(225 50 50)"/>
+        <ellipse cx="50" cy="24" rx="11" ry="22" transform="rotate(270 50 50)"/>
+        <ellipse cx="50" cy="24" rx="11" ry="22" transform="rotate(315 50 50)"/>
+      </g>
+      <circle cx="50" cy="50" r="12" fill="#d9a93f"/>
+      <circle cx="50" cy="50" r="5" fill="#fff3cf"/>
+    </symbol>
+    <symbol id="corner" viewBox="0 0 120 120">
+      <g fill="#9db08a" opacity=".7">
+        <ellipse cx="70" cy="18" rx="7" ry="20" transform="rotate(70 70 18)"/>
+        <ellipse cx="18" cy="70" rx="7" ry="20" transform="rotate(20 18 70)"/>
+        <ellipse cx="62" cy="62" rx="6" ry="18" transform="rotate(45 62 62)"/>
+      </g>
+      <use href="#flower" x="2" y="2" width="58" height="58"/>
+      <use href="#flower" x="52" y="6" width="34" height="34" style="--p:#e8b04a"/>
+      <use href="#flower" x="6" y="52" width="34" height="34" style="--p:#e8b04a"/>
+      <use href="#flower" x="44" y="44" width="26" height="26" style="--p:#f6d9d3"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- 1. WELCOME -->
+<section id="welcome">
+  <div class="petals" id="petalsWelcome"></div>
+  <p class="kicker">You Are Cordially Invited</p>
+  <h1 class="names"><span data-bind="bride"></span><i>&amp;</i><span data-bind="groom"></span></h1>
+  <div class="env" id="env">
+    <div class="back"></div>
+    <div class="card"><span class="mono" id="monogram"></span></div>
+    <div class="front"></div>
+    <div class="flap"></div>
+    <button class="seal" id="seal" aria-label="Open invitation">&#10083;</button>
+  </div>
+  <button class="btn" id="openBtn">Open Invitation</button>
+</section>
+
+<main id="main" class="hidden">
+
+  <!-- 2. SCRATCH CARD -->
+  <section class="sec fl" id="scratchSec">
+    <h2 class="title">Save The Date</h2>
+    <p class="sub">Scratch the golden card to reveal our wedding date</p>
+    <div class="scratch" id="scratchBox">
+      <div class="reveal" id="reveal">
+        <div class="pop">
+          <span class="wk" id="rvWeek"></span>
+          <span class="day" id="rvDay"></span>
+          <span class="my" id="rvMonth"></span>
+          <span class="tm" id="rvTime"></span>
+        </div>
+      </div>
+      <canvas id="scratchCanvas" aria-label="Scratch surface"></canvas>
+    </div>
+    <p class="hint" id="hint"><span class="hand">&#9757;</span> Press and drag with your mouse, or swipe with your finger, over the gold surface.</p>
+    <p class="hint hidden" id="progressTxt"></p>
+  </section>
+
+  <div id="after" class="hidden">
+
+    <!-- 3. INVITATION -->
+    <section class="sec fl cream" id="invitation">
+      <p class="kicker">With the blessings of our families</p>
+      <h2 class="names big"><span data-bind="bride"></span><i>&amp;</i><span data-bind="groom"></span></h2>
+      <p class="fam"><span data-bind="brideFamily"></span><br><span data-bind="groomFamily"></span></p>
+      <p class="msg" data-bind="invite"></p>
+      <div class="orn">&#10048; &#10048; &#10048;</div>
+      <p class="when"><b data-bind="weddingDate"></b><br><span data-bind="weddingTime"></span></p>
+      <p class="where"><b data-bind="venue.name"></b><br><span data-bind="venue.address"></span></p>
+    </section>
+
+    <!-- 4. EVENTS -->
+    <section class="sec" id="events">
+      <h2 class="title">Celebrations</h2>
+      <div class="grid" id="eventGrid"></div>
+    </section>
+
+    <!-- 5. COUNTDOWN -->
+    <section class="sec fl cream" id="countdown">
+      <h2 class="title">Counting Down</h2>
+      <p class="sub">Until we say "I do"</p>
+      <div class="cd" id="cd">
+        <div><b id="cdD">00</b><span>Days</span></div>
+        <div><b id="cdH">00</b><span>Hours</span></div>
+        <div><b id="cdM">00</b><span>Minutes</span></div>
+        <div><b id="cdS">00</b><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <!-- 6. LOCATION -->
+    <section class="sec" id="location">
+      <h2 class="title">Venue</h2>
+      <p class="where"><b data-bind="venue.name"></b><br><span data-bind="venue.address"></span></p>
+      <a class="btn" id="mapBtn" target="_blank" rel="noopener">Get Directions</a>
+    </section>
+
+    <!-- 7. FINAL -->
+    <section class="sec final" id="final">
+      <div class="petals" id="petalsFinal"></div>
+      <p class="kicker light">With love and gratitude</p>
+      <h2 class="honour">We Would Be Honoured By Your Presence</h2>
+      <p class="closing" data-bind="closing"></p>
+      <p class="names small"><span data-bind="bride"></span><i>&amp;</i><span data-bind="groom"></span></p>
+    </section>
+  </div>
+</main>
+
+<button class="reset hidden" id="resetBtn">&#8634; Reset Demo</button>
+
+<script src="script.js"></script>
+</body>
+</html>
